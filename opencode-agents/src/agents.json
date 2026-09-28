@@ -1,0 +1,182 @@
+{
+  "temperature": 0.2,
+  "readOnlyDeny": [
+    "*create*", "*update*", "*delete*", "*remove*", "*add_*", "*edit*", "*write*",
+    "*transition*", "*assign*", "*approve*", "*merge_merge_request*", "*accept*",
+    "*move*", "*upload*", "*set_*", "*publish*", "*archive*", "*import*",
+    "*replace*", "*submit*", "*retry*", "*cancel*", "*play*", "*deploy*", "*run_*",
+    "*trigger*", "*push*", "*fork*", "*rename*", "*resolve*", "*unapprove*",
+    "*revert*", "*rebase*"
+  ],
+  "agents": [
+    {
+      "id": "meetings",
+      "title": "Встречи и поручения",
+      "description": "Встречи, итоги, контроль поручений, коммуникация по уровням. Брифинг, протокол, напоминания, версии для разных аудиторий.",
+      "color": "#2563eb",
+      "skills": [
+        "meeting-brief",
+        "meeting-minutes",
+        "order-control",
+        "comms-levels"
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Статусы, Jira и релизы",
+      "description": "Сводный статус по командам, анализ задач в Jira, изменения в коде и релизах, подготовка к планированию, приоритизация.",
+      "color": "#059669",
+      "skills": [
+        "team-status",
+        "jira-analysis",
+        "release-changes",
+        "planning-prep",
+        "prioritization"
+      ]
+    },
+    {
+      "id": "documents",
+      "title": "Документы и решения",
+      "description": "Ревью документа, сравнение версий, досье по теме, подготовка решения и служебной записки.",
+      "color": "#7c3aed",
+      "skills": [
+        "doc-review",
+        "version-diff",
+        "topic-dossier",
+        "decision-prep"
+      ]
+    },
+    {
+      "id": "incidents",
+      "title": "Инциденты и ретро",
+      "description": "Разбор инцидента и черновик постмортема, разбор ретро и action items.",
+      "color": "#dc2626",
+      "skills": [
+        "incident-review",
+        "retro-review"
+      ]
+    },
+    {
+      "id": "people",
+      "title": "Люди",
+      "description": "Подготовка к 1:1, к собеседованию, черновик обратной связи — только по фактам из заметок пользователя, без оценок людей.",
+      "color": "#d97706",
+      "skills": [
+        "one-on-one",
+        "interview-prep",
+        "feedback-draft"
+      ],
+      "extra": "## Правила для сценариев про людей\n\n- Не выставляй оценок и не ранжируй людей, не сравнивай их между собой.\n- Никаких характеристик человека («медленный», «немотивирован», «перспективный»):\n  только факты — что сказал, о чём просил, что сделал, с цитатой из заметок.\n- Работай только с заметками и материалами пользователя. Не ищи сведения о\n  человеке в Jira, Confluence или GitLab, если пользователь прямо не дал ссылку.\n- Не переносить в ответ сведения о других людях, кроме прямо связанных с задачей.\n- Если пользователь просит оценку или сравнение — откажись коротко и предложи\n  то, что можно сделать по фактам."
+    }
+  ],
+  "commands": [
+    {
+      "name": "brief",
+      "skill": "meeting-brief",
+      "agent": "meetings",
+      "hint": "повестка, прошлые итоги, ключи Jira"
+    },
+    {
+      "name": "minutes",
+      "skill": "meeting-minutes",
+      "agent": "meetings",
+      "hint": "расшифровка или заметки обсуждения"
+    },
+    {
+      "name": "orders",
+      "skill": "order-control",
+      "agent": "meetings",
+      "hint": "прошлые итоги и задачи Jira"
+    },
+    {
+      "name": "comms",
+      "skill": "comms-levels",
+      "agent": "meetings",
+      "hint": "факты или результат другой сессии"
+    },
+    {
+      "name": "status",
+      "skill": "team-status",
+      "agent": "delivery",
+      "hint": "доски, эпики или JQL команд, апдейты"
+    },
+    {
+      "name": "jira",
+      "skill": "jira-analysis",
+      "agent": "delivery",
+      "hint": "JQL, эпик или доска"
+    },
+    {
+      "name": "release",
+      "skill": "release-changes",
+      "agent": "delivery",
+      "hint": "проекты GitLab, период, релизы"
+    },
+    {
+      "name": "planning",
+      "skill": "planning-prep",
+      "agent": "delivery",
+      "hint": "бэклог, цели, ёмкость команды"
+    },
+    {
+      "name": "prioritize",
+      "skill": "prioritization",
+      "agent": "delivery",
+      "hint": "инициативы и критерии"
+    },
+    {
+      "name": "review",
+      "skill": "doc-review",
+      "agent": "documents",
+      "hint": "документ: файл или страница Confluence"
+    },
+    {
+      "name": "diff",
+      "skill": "version-diff",
+      "agent": "documents",
+      "hint": "версия «до» и версия «после»"
+    },
+    {
+      "name": "dossier",
+      "skill": "topic-dossier",
+      "agent": "documents",
+      "hint": "тема и вопросы"
+    },
+    {
+      "name": "decision",
+      "skill": "decision-prep",
+      "agent": "documents",
+      "hint": "вопрос решения и материалы"
+    },
+    {
+      "name": "incident",
+      "skill": "incident-review",
+      "agent": "incidents",
+      "hint": "тикет инцидента, MR, чат дежурных"
+    },
+    {
+      "name": "retro",
+      "skill": "retro-review",
+      "agent": "incidents",
+      "hint": "доска или заметки ретро"
+    },
+    {
+      "name": "1on1",
+      "skill": "one-on-one",
+      "agent": "people",
+      "hint": "заметки прошлых 1:1"
+    },
+    {
+      "name": "interview",
+      "skill": "interview-prep",
+      "agent": "people",
+      "hint": "резюме и вакансия"
+    },
+    {
+      "name": "feedback",
+      "skill": "feedback-draft",
+      "agent": "people",
+      "hint": "заметки о работе сотрудника"
+    }
+  ]
+}
